@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run unit and integration tests
+        run: node --test
+
+      - name: Smoke test CLI
+        run: |
+          node bin/env-doctor.js --version
+          SMOKE_DIR=$(mktemp -d)
+          mkdir -p "$SMOKE_DIR/src"
+          printf '# @required @type=port\nPORT=3000\n' > "$SMOKE_DIR/.env.example"
+          printf 'PORT=3000\n' > "$SMOKE_DIR/.env"
+          printf 'export const port = process.env.PORT;\n' > "$SMOKE_DIR/src/app.js"
+          node bin/env-doctor.js check --root "$SMOKE_DIR" --format json
+          rm -rf "$SMOKE_DIR"
