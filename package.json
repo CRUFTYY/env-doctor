@@ -1,0 +1,13 @@
+{
+  "name": "env-doctor",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI to audit .env files, detect missing/unused env vars, catch secret leaks, and validate schemas in CI.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
