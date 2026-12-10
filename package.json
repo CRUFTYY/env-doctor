@@ -3,6 +3,20 @@
   "version": "1.0.0",
   "description": "Zero-dependency CLI to audit .env files, detect missing/unused env vars, catch secret leaks, and validate schemas in CI.",
   "type": "module",
+  "bin": {
+    "env-doctor": "./bin/env-doctor.js"
+  },
+  "exports": {
+    ".": "./src/cli.js",
+    "./parser": "./src/parser.js",
+    "./diff": "./src/diff.js",
+    "./scanner": "./src/scanner.js",
+    "./secrets": "./src/secrets.js",
+    "./schema": "./src/schema.js",
+    "./init": "./src/init.js",
+    "./config": "./src/config.js",
+    "./reporters": "./src/reporters.js"
+  },
   "license": "MIT",
   "scripts": {
     "test": "node --test"
