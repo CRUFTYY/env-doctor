@@ -18,7 +18,35 @@
     "./reporters": "./src/reporters.js",
     "./git-check": "./src/git-check.js"
   },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "env",
+    "dotenv",
+    "cli",
+    "security",
+    "secret-detection",
+    "validation",
+    "schema",
+    "sarif",
+    "github-actions",
+    "zero-dependencies"
+  ],
+  "author": "CRUFTYY",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CRUFTYY/env-doctor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CRUFTYY/env-doctor/issues"
+  },
+  "homepage": "https://github.com/CRUFTYY/env-doctor#readme",
   "scripts": {
     "test": "node --test"
   },
