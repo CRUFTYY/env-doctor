@@ -9,6 +9,7 @@ import { detectSecrets } from './secrets.js';
 import { validateSchema } from './schema.js';
 import { generateEnvExample } from './init.js';
 import { formatFindings } from './reporters.js';
+import { checkGitProtection } from './git-check.js';
 
 const PKG = JSON.parse(
   fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')
@@ -168,6 +169,7 @@ export function runCli(argv = [], io = {}) {
         ignoreKeys: config.ignoreKeys,
       })
     );
+    findings.push(...checkGitProtection({ rootDir, envFile: envRel }));
   }
 
   const documentedKeys = parseEnv(exampleContent).entries.map((e) => e.key);

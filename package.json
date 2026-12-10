@@ -15,7 +15,8 @@
     "./schema": "./src/schema.js",
     "./init": "./src/init.js",
     "./config": "./src/config.js",
-    "./reporters": "./src/reporters.js"
+    "./reporters": "./src/reporters.js",
+    "./git-check": "./src/git-check.js"
   },
   "license": "MIT",
   "scripts": {
